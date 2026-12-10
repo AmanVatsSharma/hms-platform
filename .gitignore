@@ -49,9 +49,6 @@ coverage/
 terraform.tfvars
 terraform.tfvars.json
 
-# Docker
-.dockerignore
-
 # Beads
 .beads/issues.jsonl
 

@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/build
+**/.next
+**/coverage
+.nx
+.git
+.beads
+.remember
+.claude
+.env*
+!.env.example
+*.log
+.DS_Store
