@@ -1,0 +1,47 @@
+{
+  "name": "libs-domains-billing",
+  "projectType": "library",
+  "sourceRoot": "libs/domains/billing/src",
+  "tags": [
+    "type:domain"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/domains/billing",
+        "main": "libs/domains/billing/src/index.ts",
+        "tsConfig": "libs/domains/billing/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/domains/billing/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/domains/billing/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/domains/billing/jest.config.ts"
+      }
+    }
+  }
+}

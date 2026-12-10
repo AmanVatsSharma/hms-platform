@@ -1,0 +1,47 @@
+{
+  "name": "libs-infrastructure-logging",
+  "projectType": "library",
+  "sourceRoot": "libs/infrastructure/logging/src",
+  "tags": [
+    "type:infrastructure"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/infrastructure/logging",
+        "main": "libs/infrastructure/logging/src/index.ts",
+        "tsConfig": "libs/infrastructure/logging/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/infrastructure/logging/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/infrastructure/logging/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/infrastructure/logging/jest.config.ts"
+      }
+    }
+  }
+}

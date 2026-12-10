@@ -1,0 +1,31 @@
+{
+  "name": "user-management",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "user-management/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:build",
+      "options": {
+        "outputPath": "dist/libs/domains/user-management",
+        "main": "user-management/src/index.ts",
+        "tsConfig": "user-management/tsconfig.lib.json"
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "user-management/jest.config.ts"
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "options": { "lintFilePatterns": ["user-management/**/*.ts"] }
+    },
+    "typecheck": {
+      "executor": "@nx/workspace:typecheck",
+      "options": { "tsConfig": "user-management/tsconfig.lib.json" }
+    }
+  },
+  "tags": ["type:domain", "scope:user-management"]
+}

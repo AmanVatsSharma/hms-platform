@@ -1,0 +1,47 @@
+{
+  "name": "libs-infrastructure-sms",
+  "projectType": "library",
+  "sourceRoot": "libs/infrastructure/sms/src",
+  "tags": [
+    "type:infrastructure"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/infrastructure/sms",
+        "main": "libs/infrastructure/sms/src/index.ts",
+        "tsConfig": "libs/infrastructure/sms/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/infrastructure/sms/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/infrastructure/sms/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/infrastructure/sms/jest.config.ts"
+      }
+    }
+  }
+}

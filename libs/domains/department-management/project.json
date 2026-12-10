@@ -1,0 +1,31 @@
+{
+  "name": "libs-domains-department-management",
+  "projectType": "library",
+  "sourceRoot": "libs/domains/department-management/src",
+  "tags": ["type:domain"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/domains/department-management",
+        "main": "libs/domains/department-management/src/index.ts",
+        "tsConfig": "libs/domains/department-management/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": { "tsConfig": "libs/domains/department-management/tsconfig.lib.json" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": { "lintFilePatterns": ["libs/domains/department-management/**/*/*.ts"] }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectName}"],
+      "options": { "jestConfig": "libs/domains/department-management/jest.config.ts" }
+    }
+  }
+}

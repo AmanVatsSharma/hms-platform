@@ -1,0 +1,47 @@
+{
+  "name": "libs-domains-radiology",
+  "projectType": "library",
+  "sourceRoot": "libs/domains/radiology/src",
+  "tags": [
+    "type:domain"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/domains/radiology",
+        "main": "libs/domains/radiology/src/index.ts",
+        "tsConfig": "libs/domains/radiology/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/domains/radiology/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/domains/radiology/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/domains/radiology/jest.config.ts"
+      }
+    }
+  }
+}

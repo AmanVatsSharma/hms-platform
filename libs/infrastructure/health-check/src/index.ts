@@ -1,0 +1,2 @@
+
+export { HealthCheckModule } from './HealthCheckModule';

@@ -1,0 +1,31 @@
+{
+  "name": "cdn",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "cdn/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:build",
+      "options": {
+        "outputPath": "dist/libs/infrastructure/cdn",
+        "main": "cdn/src/index.ts",
+        "tsConfig": "cdn/tsconfig.lib.json"
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "cdn/jest.config.ts"
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "options": { "lintFilePatterns": ["cdn/**/*.ts"] }
+    },
+    "typecheck": {
+      "executor": "@nx/workspace:typecheck",
+      "options": { "tsConfig": "cdn/tsconfig.lib.json" }
+    }
+  },
+  "tags": ["type:infra", "scope:cdn"]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "libs-infrastructure-audit",
+  "projectType": "library",
+  "sourceRoot": "libs/infrastructure/audit/src",
+  "tags": [
+    "type:infrastructure"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/infrastructure/audit",
+        "main": "libs/infrastructure/audit/src/index.ts",
+        "tsConfig": "libs/infrastructure/audit/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/infrastructure/audit/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/infrastructure/audit/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/infrastructure/audit/jest.config.ts"
+      }
+    }
+  }
+}

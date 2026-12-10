@@ -1,0 +1,80 @@
+{
+  "name": "api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/api/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "dependsOn": [
+        "libs-shared-types:build",
+        "libs-shared-constants:build",
+        "libs-shared-utils:build",
+        "libs-shared-validation:build",
+        "libs-shared-config:build",
+        "libs-shared-ui:build",
+        "libs-infrastructure-database:build",
+        "libs-infrastructure-cache:build",
+        "libs-infrastructure-auth:build",
+        "libs-infrastructure-encryption:build",
+        "libs-infrastructure-logging:build",
+        "libs-infrastructure-storage:build",
+        "libs-infrastructure-audit:build",
+        "libs-infrastructure-notification:build",
+        "libs-infrastructure-queue:build",
+        "libs-infrastructure-websocket:build",
+        "libs-domains-patient-management:build",
+        "libs-domains-appointment-scheduling:build",
+        "libs-domains-billing:build",
+        "libs-domains-emr:build",
+        "libs-domains-pharmacy:build",
+        "libs-domains-laboratory:build",
+        "libs-domains-inventory:build",
+        "libs-domains-radiology:build",
+        "libs-domains-tenant-management:build",
+        "libs-domains-department-management:build",
+        "libs-domains-audit:build",
+        "libs-domains-notification:build",
+        "libs-domains-analytics:build",
+        "libs-domains-reporting:build",
+        "libs-domains-document-management:build",
+        "libs-domains-settings:build"
+      ],
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/api",
+        "main": "apps/api/src/main.ts",
+        "tsConfig": "apps/api/tsconfig.app.json",
+        "assets": []
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "api:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"]
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectName}"],
+      "options": {
+        "jestConfig": "apps/api/jest.config.ts"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "outputs": [],
+      "options": {
+        "outputPath": "dist/apps/api",
+        "main": "apps/api/src/main.ts",
+        "tsConfig": "apps/api/tsconfig.app.json"
+      }
+    }
+  },
+  "tags": ["type:app"]
+}

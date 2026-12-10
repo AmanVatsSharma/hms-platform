@@ -1,0 +1,31 @@
+{
+  "name": "libs-domains-settings",
+  "projectType": "library",
+  "sourceRoot": "libs/domains/settings/src",
+  "tags": ["type:domain"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/domains/settings",
+        "main": "libs/domains/settings/src/index.ts",
+        "tsConfig": "libs/domains/settings/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": { "tsConfig": "libs/domains/settings/tsconfig.lib.json" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": { "lintFilePatterns": ["libs/domains/settings/**/*/*.ts"] }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectName}"],
+      "options": { "jestConfig": "libs/domains/settings/jest.config.ts" }
+    }
+  }
+}

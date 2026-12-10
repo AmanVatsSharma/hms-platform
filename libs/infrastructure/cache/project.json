@@ -1,0 +1,47 @@
+{
+  "name": "libs-infrastructure-cache",
+  "projectType": "library",
+  "sourceRoot": "libs/infrastructure/cache/src",
+  "tags": [
+    "type:infrastructure"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/infrastructure/cache",
+        "main": "libs/infrastructure/cache/src/index.ts",
+        "tsConfig": "libs/infrastructure/cache/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/infrastructure/cache/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/infrastructure/cache/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/infrastructure/cache/jest.config.ts"
+      }
+    }
+  }
+}

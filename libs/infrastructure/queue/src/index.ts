@@ -1,0 +1,2 @@
+
+export { QueueModule } from './QueueModule';

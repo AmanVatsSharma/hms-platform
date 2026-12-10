@@ -1,0 +1,47 @@
+{
+  "name": "libs-infrastructure-notification",
+  "projectType": "library",
+  "sourceRoot": "libs/infrastructure/notification/src",
+  "tags": [
+    "type:infrastructure"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/infrastructure/notification",
+        "main": "libs/infrastructure/notification/src/index.ts",
+        "tsConfig": "libs/infrastructure/notification/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/infrastructure/notification/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/infrastructure/notification/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/infrastructure/notification/jest.config.ts"
+      }
+    }
+  }
+}

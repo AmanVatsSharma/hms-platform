@@ -1,0 +1,31 @@
+{
+  "name": "libs-domains-notification",
+  "projectType": "library",
+  "sourceRoot": "libs/domains/notification/src",
+  "tags": ["type:domain"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/domains/notification",
+        "main": "libs/domains/notification/src/index.ts",
+        "tsConfig": "libs/domains/notification/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": { "tsConfig": "libs/domains/notification/tsconfig.lib.json" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": { "lintFilePatterns": ["libs/domains/notification/**/*/*.ts"] }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectName}"],
+      "options": { "jestConfig": "libs/domains/notification/jest.config.ts" }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "libs-infrastructure-health-check",
+  "projectType": "library",
+  "sourceRoot": "libs/infrastructure/health-check/src",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/infrastructure/health-check",
+        "main": "libs/infrastructure/health-check/src/index.ts",
+        "tsConfig": "libs/infrastructure/health-check/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/infrastructure/health-check/**/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/infrastructure/health-check/jest.config.ts"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "outputs": [],
+      "options": {
+        "tsConfig": "libs/infrastructure/health-check/tsconfig.lib.json"
+      }
+    }
+  },
+  "tags": [
+    "infrastructure",
+    "type:lib"
+  ]
+}

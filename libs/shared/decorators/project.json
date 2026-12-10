@@ -1,0 +1,47 @@
+{
+  "name": "libs-shared-decorators",
+  "projectType": "library",
+  "sourceRoot": "libs/shared/decorators/src",
+  "tags": [
+    "type:shared"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/shared/decorators",
+        "main": "libs/shared/decorators/src/index.ts",
+        "tsConfig": "libs/shared/decorators/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/shared/decorators/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/shared/decorators/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/shared/decorators/jest.config.ts"
+      }
+    }
+  }
+}

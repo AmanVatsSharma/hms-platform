@@ -1,0 +1,31 @@
+{
+  "name": "rate-limit",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "rate-limit/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:build",
+      "options": {
+        "outputPath": "dist/libs/infrastructure/rate-limit",
+        "main": "rate-limit/src/index.ts",
+        "tsConfig": "rate-limit/tsconfig.lib.json"
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "rate-limit/jest.config.ts"
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "options": { "lintFilePatterns": ["rate-limit/**/*.ts"] }
+    },
+    "typecheck": {
+      "executor": "@nx/workspace:typecheck",
+      "options": { "tsConfig": "rate-limit/tsconfig.lib.json" }
+    }
+  },
+  "tags": ["type:infra", "scope:rate-limit"]
+}

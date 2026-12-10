@@ -1,0 +1,47 @@
+{
+  "name": "libs-domains-pharmacy",
+  "projectType": "library",
+  "sourceRoot": "libs/domains/pharmacy/src",
+  "tags": [
+    "type:domain"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/domains/pharmacy",
+        "main": "libs/domains/pharmacy/src/index.ts",
+        "tsConfig": "libs/domains/pharmacy/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/domains/pharmacy/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/domains/pharmacy/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/domains/pharmacy/jest.config.ts"
+      }
+    }
+  }
+}

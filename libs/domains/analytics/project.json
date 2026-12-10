@@ -1,0 +1,31 @@
+{
+  "name": "libs-domains-analytics",
+  "projectType": "library",
+  "sourceRoot": "libs/domains/analytics/src",
+  "tags": ["type:domain"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/domains/analytics",
+        "main": "libs/domains/analytics/src/index.ts",
+        "tsConfig": "libs/domains/analytics/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": { "tsConfig": "libs/domains/analytics/tsconfig.lib.json" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": { "lintFilePatterns": ["libs/domains/analytics/**/*/*.ts"] }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectName}"],
+      "options": { "jestConfig": "libs/domains/analytics/jest.config.ts" }
+    }
+  }
+}

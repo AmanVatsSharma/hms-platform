@@ -1,0 +1,85 @@
+
+version: '3.8'
+name: hms-platform
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hms_admin
+      POSTGRES_PASSWORD: hms_password
+      POSTGRES_DB: hms_platform
+    ports: ['5432:5432']
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U hms_admin']
+      interval: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: hms-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass ''
+    ports: ['6379:6379']
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hms-api
+    restart: unless-stopped
+    ports: ['3000:3000']
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USERNAME=hms_admin
+      - DB_PASSWORD=hms_password
+      - DB_DATABASE=hms_platform
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    command: pnpm run start:dev
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hms-worker
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USERNAME=hms_admin
+      - DB_PASSWORD=hms_password
+      - DB_DATABASE=hms_platform
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    command: pnpm run start:dev:worker
+
+volumes:
+  postgres_data:
+  redis_data:

@@ -1,0 +1,49 @@
+{
+  "name": "libs-infrastructure-auth",
+  "projectType": "library",
+  "sourceRoot": "libs/infrastructure/auth/src",
+  "tags": [
+    "type:infrastructure"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/infrastructure/auth",
+        "main": "libs/infrastructure/auth/src/index.ts",
+        "tsConfig": "libs/infrastructure/auth/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "main": "libs/infrastructure/auth/src/index.ts",
+        "outputPath": "dist/libs/infrastructure/auth",
+        "tsConfig": "libs/infrastructure/auth/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/infrastructure/auth/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/infrastructure/auth/jest.config.ts"
+      }
+    }
+  }
+}

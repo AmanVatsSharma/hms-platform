@@ -1,0 +1,15 @@
+export { UserManagementModule } from './UserManagementModule.js';
+export { UserManagementController } from './controllers/user-management.controller.js';
+export { UsersController } from './controllers/users.controller.js';
+export { RolesController } from './controllers/roles.controller.js';
+export { UserManagementService } from './services/user-management.service.js';
+export { UsersService } from './services/users.service.js';
+export { RolesService } from './services/roles.service.js';
+export * from './dto/user.dto.js';
+export * from './dto/create-user.dto.js';
+export * from './dto/update-user.dto.js';
+export * from './dto/create-role.dto.js';
+export * from './dto/update-role.dto.js';
+export * from './dto/change-password.dto.js';
+export * from './entities/user.entity.js';
+export * from './entities/role.entity.js';

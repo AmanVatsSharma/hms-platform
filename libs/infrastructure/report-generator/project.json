@@ -1,0 +1,49 @@
+{
+  "name": "libs-infrastructure-report-generator",
+  "projectType": "library",
+  "sourceRoot": "libs/infrastructure/report-generator/src",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/infrastructure/report-generator",
+        "main": "libs/infrastructure/report-generator/src/index.ts",
+        "tsConfig": "libs/infrastructure/report-generator/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/infrastructure/report-generator/**/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/infrastructure/report-generator/jest.config.ts"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "outputs": [],
+      "options": {
+        "tsConfig": "libs/infrastructure/report-generator/tsconfig.lib.json"
+      }
+    }
+  },
+  "tags": [
+    "infrastructure",
+    "type:lib"
+  ]
+}

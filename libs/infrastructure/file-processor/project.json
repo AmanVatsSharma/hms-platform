@@ -1,0 +1,49 @@
+{
+  "name": "libs-infrastructure-file-processor",
+  "projectType": "library",
+  "sourceRoot": "libs/infrastructure/file-processor/src",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/infrastructure/file-processor",
+        "main": "libs/infrastructure/file-processor/src/index.ts",
+        "tsConfig": "libs/infrastructure/file-processor/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/infrastructure/file-processor/**/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/infrastructure/file-processor/jest.config.ts"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "outputs": [],
+      "options": {
+        "tsConfig": "libs/infrastructure/file-processor/tsconfig.lib.json"
+      }
+    }
+  },
+  "tags": [
+    "infrastructure",
+    "type:lib"
+  ]
+}

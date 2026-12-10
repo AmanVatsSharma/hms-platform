@@ -1,0 +1,51 @@
+/**
+ * @module constants
+ * @description Application-wide constant values used across all modules.
+ */
+
+export const ConstantsModule = {};
+
+export const CONSTANTS = {
+  DEFAULT_PAGE_SIZE: 20,
+  MAX_PAGE_SIZE: 100,
+  USER_ROLES: {
+    SUPER_ADMIN: 'SUPER_ADMIN',
+    ADMIN: 'ADMIN',
+    DOCTOR: 'DOCTOR',
+    NURSE: 'NURSE',
+    RECEPTIONIST: 'RECEPTIONIST',
+    PHARMACIST: 'PHARMACIST',
+    LAB_TECHNICIAN: 'LAB_TECHNICIAN',
+    RADIOLOGIST: 'RADIOLOGIST',
+    ACCOUNTANT: 'ACCOUNTANT',
+    PATIENT: 'PATIENT',
+  },
+  APPOINTMENT_STATUS: {
+    SCHEDULED: 'SCHEDULED',
+    CONFIRMED: 'CONFIRMED',
+    IN_PROGRESS: 'IN_PROGRESS',
+    COMPLETED: 'COMPLETED',
+    CANCELLED: 'CANCELLED',
+    NO_SHOW: 'NO_SHOW',
+  },
+  GENDER: {
+    MALE: 'MALE',
+    FEMALE: 'FEMALE',
+    OTHER: 'OTHER',
+  },
+  BLOOD_GROUP: ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'],
+  DEPARTMENTS: {
+    GENERAL_MEDICINE: 'GENERAL_MEDICINE',
+    CARDIOLOGY: 'CARDIOLOGY',
+    NEUROLOGY: 'NEUROLOGY',
+    ORTHOPEDICS: 'ORTHOPEDICS',
+    PEDIATRICS: 'PEDIATRICS',
+    GYNECOLOGY: 'GYNECOLOGY',
+    DERMATOLOGY: 'DERMATOLOGY',
+    RADIOLOGY: 'RADIOLOGY',
+    LABORATORY: 'LABORATORY',
+    PHARMACY: 'PHARMACY',
+    EMERGENCY: 'EMERGENCY',
+    ICU: 'ICU',
+  },
+} as const;

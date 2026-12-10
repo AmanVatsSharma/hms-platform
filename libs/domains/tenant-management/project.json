@@ -1,0 +1,31 @@
+{
+  "name": "libs-domains-tenant-management",
+  "projectType": "library",
+  "sourceRoot": "libs/domains/tenant-management/src",
+  "tags": ["type:domain"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/domains/tenant-management",
+        "main": "libs/domains/tenant-management/src/index.ts",
+        "tsConfig": "libs/domains/tenant-management/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": { "tsConfig": "libs/domains/tenant-management/tsconfig.lib.json" }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": { "lintFilePatterns": ["libs/domains/tenant-management/**/*/*.ts"] }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectName}"],
+      "options": { "jestConfig": "libs/domains/tenant-management/jest.config.ts" }
+    }
+  }
+}

@@ -1,79 +1,88 @@
-<!-- nx configuration start-->
-<!-- Leave the start & end comments to automatically receive updates. -->
+# CLAUDE.md
 
-# General Guidelines for working with Nx
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-- For navigating/exploring the workspace, invoke the `nx-workspace` skill first - it has patterns for querying projects, targets, and dependencies
-- When running tasks (for example build, lint, test, e2e, etc.), always prefer running the task through `nx` (i.e. `nx run`, `nx run-many`, `nx affected`) instead of using the underlying tooling directly
-- Prefix nx commands with the workspace's package manager (e.g., `pnpm nx build`, `npm exec nx test`) - avoids using globally installed CLI
-- You have access to the Nx MCP server and its tools, use them to help the user
-- For Nx plugin best practices, check `node_modules/@nx/<plugin>/PLUGIN.md`. Not all plugins have this file - proceed without it if unavailable.
-- NEVER guess CLI flags - always check nx_docs or `--help` first when unsure
+## Project
 
-## Scaffolding & Generators
+HMS Platform — multi-tenant hospital management system. India-targeted, small-clinic to multi-hospital. Tech stack: NestJS (API), Next.js (web dashboard), React Native (mobile), BullMQ (background worker), TypeORM, PostgreSQL, Redis. Nx monorepo, pnpm workspaces.
 
-- For scaffolding tasks (creating apps, libs, project structure, setup), ALWAYS invoke the `nx-generate` skill FIRST before exploring or calling MCP tools
+## Commands
 
-## When to use nx_docs
-
-- USE for: advanced config options, unfamiliar flags, migration guides, plugin configuration, edge cases
-- DON'T USE for: basic generator syntax (`nx g @nx/react:app`), standard commands, things you already know
-- The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
-
-<!-- nx configuration end-->
-
-
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:6cd5cc61 -->
-## Beads Issue Tracker
-
-This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
-
-### Quick Reference
+All commands use pnpm. Always prefix Nx commands with `pnpm exec nx` or use the root scripts:
 
 ```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
+pnpm build          # nx run-many --target=build --all
+pnpm test           # nx run-many --target=test --all
+pnpm lint           # nx run-many --target=lint --all
+pnpm typecheck      # nx run-many --target=typecheck --all
+pnpm dev            # serve all apps in parallel
+pnpm docker:up      # start postgres + redis + api + worker via docker compose
+pnpm docker:down
+pnpm migrate:dev    # run TypeORM migrations against local DB
+pnpm seed:dev       # seed local DB
 ```
 
-### Rules
+Run a single project's target: `pnpm exec nx test patient-management` or `pnpm exec nx build api --configuration=local`.
 
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
+Tests are Jest. Run a single test file: `pnpm exec nx test billing -- --testPathPattern="billing.service"`.
 
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for details and anti-patterns.
+## Architecture
 
-## Agent Context Profiles
+### Nx Monorepo Layout
 
-The managed Beads block is task-tracking guidance, not permission to override repository, user, or orchestrator instructions.
+```
+apps/
+  api/          NestJS REST API — main entrypoint, imports all domain modules
+  web/          Next.js admin dashboard (placeholder)
+  mobile/       React Native app (placeholder)
+  worker/       BullMQ background worker (placeholder)
+libs/
+  domains/      21 bounded-context modules (one per hospital domain)
+  infrastructure/  Cross-cutting concerns (auth, cache, queue, audit, email, sms, storage, websocket, etc.)
+  shared/        Shared types, guards, decorators, pipes, utils, validation
+```
 
-- **Conservative (default)**: Use `bd` for task tracking. Do not run git commits, git pushes, or Dolt remote sync unless explicitly asked. At handoff, report changed files, validation, and suggested next commands.
-- **Minimal**: Keep tool instruction files as pointers to `bd prime`; use the same conservative git policy unless active instructions say otherwise.
-- **Team-maintainer**: Only when the repository explicitly opts in, agents may close beads, run quality gates, commit, and push as part of session close. A current "do not commit" or "do not push" instruction still wins.
+### Path Aliases
 
-## Session Completion
+All imports use `@hms/` aliases (defined in `tsconfig.base.json`):
+- `@hms/domains/<name>` — domain modules (e.g., `@hms/domains/patient-management`)
+- `@hms/infrastructure/<name>` — infrastructure modules
+- `@hms/shared/*` — shared libraries
 
-This protocol applies when ending a Beads implementation workflow. It is subordinate to explicit user, repository, and orchestrator instructions.
+### Domain Module Pattern
 
-1. **File issues for remaining work** - Create beads for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **Handle git/sync by active profile**:
-   ```bash
-   # Conservative/minimal/default: report status and proposed commands; wait for approval.
-   git status
+Every domain under `libs/domains/<name>/src/` follows the same structure:
+```
+<Name>Module.ts          — NestJS module definition
+controllers/            — Route handlers
+services/               — Business logic (currently scaffold stubs returning placeholder data)
+dto/                    — Request/response shapes
+entities/               — TypeORM entities
+index.ts                — Barrel exports for the @hms path alias
+lib.ts                  — Module-level re-exports for Nx
+```
 
-   # Team-maintainer opt-in only, unless current instructions forbid it:
-   git pull --rebase
-   git push
-   git status
-   ```
-5. **Hand off** - Summarize changes, validation, issue status, and any blocked sync/commit/push step
+Domains are independently importable. The API app's `app.module.ts` imports all domain modules. Each domain is a self-contained bounded context — do not import domain internals across domain boundaries; use events or explicit service interfaces instead.
 
-**Critical rules:**
-- Explicit user or orchestrator instructions override this Beads block.
-- Do not commit or push without clear authority from the active profile or the current user request.
-- If a required sync or push is blocked, stop and report the exact command and error.
-<!-- END BEADS INTEGRATION -->
+### Domain Inventory (21 total)
+
+Core clinical: `patient-management`, `doctor-management`, `appointment-scheduling`, `emr`, `laboratory`, `radiology`, `pharmacy`, `ward-management`, `blood-bank`, `emergency-room`
+Operations: `billing`, `inventory`, `department-management`, `orders`, `hr`
+Administrative: `tenant-management`, `user-management`, `settings`, `document-management`, `audit`, `notification`
+Intelligence: `analytics`, `reporting`
+
+### Multi-Tenancy
+
+Tenant isolation is a first-class concern. Every query must scope by `hospitalId` (the tenant identifier). The `tenant-management` domain handles tenant lifecycle. The `audit` domain logs all cross-tenant operations. Infrastructure modules (`auth`, `cache`, `storage`) enforce tenant context via the request pipeline.
+
+### Beads Issue Tracker
+
+This project uses `bd` (beads) for task tracking. Use `bd ready`, `bd show <id>`, `bd update <id> --claim`, `bd close <id>`. Do not use markdown TODO lists. Run `bd prime` for full reference.
+
+### Local Development Environment
+
+Docker Compose brings up PostgreSQL 16, Redis 7, the NestJS API (port 3000), and the background worker. The API depends on both Postgres and Redis being healthy before starting. Environment variables are passed inline in `docker-compose.yml`.
+
+### Codebase Maturity
+
+Domain services are scaffolded with stub implementations returning placeholder data. Most entity files exist but repository wiring is incomplete. The shared and infrastructure libraries are more complete than the domain services. Web, mobile, and worker apps are placeholders.

@@ -1,0 +1,47 @@
+{
+  "name": "libs-domains-appointment-scheduling",
+  "projectType": "library",
+  "sourceRoot": "libs/domains/appointment-scheduling/src",
+  "tags": [
+    "type:domain"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/domains/appointment-scheduling",
+        "main": "libs/domains/appointment-scheduling/src/index.ts",
+        "tsConfig": "libs/domains/appointment-scheduling/tsconfig.lib.json"
+      }
+    },
+    "typecheck": {
+      "executor": "@nx/js:tsc",
+      "options": {
+        "tsConfig": "libs/domains/appointment-scheduling/tsconfig.lib.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": [
+        "{options.outputFile}"
+      ],
+      "options": {
+        "lintFilePatterns": [
+          "libs/domains/appointment-scheduling/**/*/*.ts"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/domains/appointment-scheduling/jest.config.ts"
+      }
+    }
+  }
+}
