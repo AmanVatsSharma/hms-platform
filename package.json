@@ -13,6 +13,9 @@
     "migrate:dev": "nx run api:db:migrate --configuration=local",
     "seed:dev": "nx run api:db:seed --configuration=local",
     "dev": "nx run-many --target=serve --all --parallel",
+    "dev:web": "pnpm --filter @hms/web dev",
+    "infra:up": "docker compose up -d postgres redis",
+    "infra:down": "docker compose stop postgres redis",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "generate:module": "bash scripts/generate-module.sh"
   },

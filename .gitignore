@@ -61,3 +61,11 @@ secrets/
 .cache/
 tmp/
 temp/
+
+# Playwright MCP scratch
+.playwright-mcp/
+
+# Next.js generated
+next-env.d.ts
+*.tsbuildinfo
+apps/web/AGENTS.md

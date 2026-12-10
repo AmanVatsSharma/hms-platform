@@ -23,12 +23,24 @@ docs/                    # OpenAPI, ADRs, runbooks
 ## Quick Start
 
 ```bash
-cp .env.example .env
-docker compose up -d postgres redis
 pnpm install
-pnpm run migrate
-pnpm run seed
-pnpm run dev
+pnpm infra:up      # Postgres 16 + Redis 7 in Docker (needs Docker Desktop running)
+pnpm dev:web       # Next.js on http://localhost:3001 with hot reload
+```
+
+`apps/web` runs on **mock data** (see `apps/web/src/lib/api/`) so screens can be
+built and reviewed without the API. Sign in with any credentials.
+
+> **Status:** `apps/api` does not compile yet — it is being re-founded per the M0
+> platform-foundation spec (beads issue `HMS-3hy`). `migrate`, `seed` and the root
+> `dev` script depend on it, so don't use them until that lands.
+
+Before opening a PR touching the web app:
+
+```bash
+pnpm --filter @hms/web typecheck
+pnpm --filter @hms/web lint
+pnpm --filter @hms/web build
 ```
 
 ## Stack
